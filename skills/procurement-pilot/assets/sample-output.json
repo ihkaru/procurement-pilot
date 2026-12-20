@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "request_summary": "14-inch work laptop, 16GB RAM, 512GB SSD, official Indonesia warranty, budget <= IDR 15,000,000",
+  "mode": "SME",
+  "kraljic_class": "leverage",
+  "region": "Indonesia",
+  "currency": "IDR",
+  "budget_cap": 15000000,
+  "tco_horizon_months": 36,
+  "weights": {
+    "conformance_and_spec": 35,
+    "landed_tco": 35,
+    "warranty_and_after_sales": 15,
+    "vendor_trust_and_lead_time": 15
+  },
+  "fair_price_band": {
+    "aspirational": 9499000,
+    "target": 12000000,
+    "walk_away": 15000000
+  },
+  "shortlisted": [
+    {
+      "candidate": "Acer Swift Lite 14 (16GB/512GB, WUXGA IPS)",
+      "provider_channels": ["Acer Indonesia", "DatascripMall", "Tokopedia Official", "Shopee Mall"],
+      "price_status": "range_snippet",
+      "price_min": 10000000,
+      "price_max": 14500000,
+      "conformance": "Pass",
+      "landed_tco": null,
+      "pick_role": "best_overall",
+      "notes": "Lightweight AI-capable tier staying inside the IDR 15M ceiling across authorized channels; verify exact CPU SKU before PO."
+    },
+    {
+      "candidate": "Lenovo IdeaPad Slim 3 14 (16GB/512GB, WUXGA IPS)",
+      "provider_channels": ["Tokopedia Official", "Blibli Official", "Agres Komputer"],
+      "price_status": "range_snippet",
+      "price_min": 10500000,
+      "price_max": 12500000,
+      "conformance": "Pass",
+      "landed_tco": null,
+      "pick_role": "lowest_risk",
+      "notes": "Strong authorized distribution and optional Premium Care / ADP warranty bundle."
+    },
+    {
+      "candidate": "ASUS Vivobook 14 A1404VAP/A1407 (16GB/512GB)",
+      "provider_channels": ["Tokopedia Official", "Blibli Official"],
+      "price_status": "range_snippet",
+      "price_min": 11000000,
+      "price_max": 12800000,
+      "conformance": "Pass",
+      "landed_tco": null,
+      "pick_role": "alternate",
+      "notes": "Mainstream workhorse configuration with official Win 11 + Office Home bundle; verify exact panel/CPU SKU."
+    },
+    {
+      "candidate": "TECNO Megabook T14 AIR (16GB/512GB, Ryzen 5 / Core i5)",
+      "provider_channels": ["Eraspace"],
+      "price_status": "range_snippet",
+      "price_min": 9499000,
+      "price_max": 9999000,
+      "conformance": "Partial",
+      "landed_tco": null,
+      "pick_role": "best_budget",
+      "notes": "Lowest listed price at Eraspace; service-center density and spare-part availability remain unverified versus Acer/Lenovo/ASUS."
+    }
+  ],
+  "eliminated": [
+    {
+      "candidate": "Lenovo ThinkPad E14 (16GB/512GB, Win 11 Pro)",
+      "reason": "Exceeds IDR 15,000,000 budget cap",
+      "price_range": "IDR 23,000,000 - 30,000,000"
+    },
+    {
+      "candidate": "HP ProBook 4 G1i/G2i (16GB/512GB)",
+      "reason": "Exceeds IDR 15,000,000 budget cap",
+      "price_range": "IDR 21,000,000 - 26,000,000"
+    },
+    {
+      "candidate": "ASUS Zenbook 14 OLED (16GB/512GB)",
+      "reason": "Exceeds IDR 15,000,000 budget cap",
+      "price_range": "IDR 16,500,000 - 25,500,000"
+    }
+  ],
+  "confidence_level": "medium",
+  "dimension_confidence": {
+    "specs_conformance": "medium",
+    "price_accuracy": "medium",
+    "tco_completeness": "medium",
+    "vendor_legitimacy": "high",
+    "availability_and_sla": "medium"
+  },
+  "assumptions": [
+    "Mode inferred as SME office purchase; region defaulted to Indonesia (IDR).",
+    "Prices captured via Dec 2026 web search snippets (advertised street ranges, not final negotiated quotes).",
+    "Shipping, transit insurance, wooden crating, and B2B Faktur Pajak eligibility are not yet confirmed per SKU."
+  ],
+  "data_gaps": [
+    "Exact SKU-level checkout price (post-voucher + shipping + PPN) not yet spot-checked on seller pages.",
+    "Real-time stock and city-specific delivery lead time unverified.",
+    "Local service-center coverage for TECNO Megabook T14 AIR unverified."
+  ],
+  "risk_flags": [
+    {
+      "severity": "amber",
+      "risk": "Variant mismatch on marketplace search results (e.g., 8GB RAM or older CPU listed under same series name).",
+      "mitigation": "Open target SKU page directly and verify MPN, RAM, SSD, OS, and official warranty text before payment."
+    },
+    {
+      "severity": "amber",
+      "risk": "Lower service-center footprint on newer budget entrant (TECNO) compared with established brands.",
+      "mitigation": "Confirm local warranty claim city and turnaround SLA before choosing the budget option for work-critical use."
+    }
+  ],
+  "lifecycle_checklist": [
+    "Verify exact MPN/SKU, sealed box, and official warranty card on delivery (record unboxing video).",
+    "Check serial number on manufacturer Indonesia warranty portal within 48 hours.",
+    "Archive official invoice / Faktur Pajak for accounting and warranty claims.",
+    "Confirm OS/firmware updates, backup policy, and ADP/extended-warranty registration deadline."
+  ]
+}

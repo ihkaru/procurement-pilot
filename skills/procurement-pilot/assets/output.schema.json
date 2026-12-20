@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "procurement-pilot decision memo output",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_summary",
+    "mode",
+    "kraljic_class",
+    "region",
+    "currency",
+    "budget_cap",
+    "tco_horizon_months",
+    "weights",
+    "fair_price_band",
+    "shortlisted",
+    "eliminated",
+    "confidence_level",
+    "dimension_confidence",
+    "assumptions",
+    "data_gaps",
+    "risk_flags",
+    "lifecycle_checklist"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "request_summary": { "type": "string", "minLength": 5 },
+    "mode": { "type": "string", "enum": ["B2C", "SME", "B2B"] },
+    "kraljic_class": { "type": "string", "enum": ["routine", "leverage", "bottleneck", "strategic"] },
+    "region": { "type": "string", "minLength": 2 },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 5 },
+    "budget_cap": { "type": ["number", "null"], "minimum": 0 },
+    "tco_horizon_months": { "type": "integer", "minimum": 0 },
+    "weights": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 100 }
+    },
+    "fair_price_band": {
+      "type": "object",
+      "required": ["aspirational", "target", "walk_away"],
+      "properties": {
+        "aspirational": { "type": ["number", "null"] },
+        "target": { "type": ["number", "null"] },
+        "walk_away": { "type": ["number", "null"] }
+      }
+    },
+    "shortlisted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate", "provider_channels", "price_status", "conformance", "landed_tco", "pick_role", "notes"],
+        "properties": {
+          "candidate": { "type": "string" },
+          "provider_channels": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "price_status": { "type": "string", "enum": ["verified_sku", "range_snippet", "list_only", "blocked", "unverified"] },
+          "price_min": { "type": ["number", "null"] },
+          "price_max": { "type": ["number", "null"] },
+          "conformance": { "type": "string", "enum": ["Pass", "Partial", "Unknown"] },
+          "landed_tco": { "type": ["number", "null"] },
+          "pick_role": { "type": "string", "enum": ["best_overall", "best_budget", "lowest_risk", "alternate"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "eliminated": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate", "reason", "price_range"],
+        "properties": {
+          "candidate": { "type": "string" },
+          "reason": { "type": "string" },
+          "price_range": { "type": "string" }
+        }
+      }
+    },
+    "confidence_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "dimension_confidence": {
+      "type": "object",
+      "required": ["specs_conformance", "price_accuracy", "tco_completeness", "vendor_legitimacy", "availability_and_sla"],
+      "properties": {
+        "specs_conformance": { "type": "string", "enum": ["low", "medium", "high"] },
+        "price_accuracy": { "type": "string", "enum": ["low", "medium", "high"] },
+        "tco_completeness": { "type": "string", "enum": ["low", "medium", "high"] },
+        "vendor_legitimacy": { "type": "string", "enum": ["low", "medium", "high"] },
+        "availability_and_sla": { "type": "string", "enum": ["low", "medium", "high"] }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "data_gaps": { "type": "array", "items": { "type": "string" } },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "risk", "mitigation"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["green", "amber", "red"] },
+          "risk": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "lifecycle_checklist": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  }
+}

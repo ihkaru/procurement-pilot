@@ -45,6 +45,24 @@
         "walk_away": { "type": ["number", "null"] }
       }
     },
+    "option_space": {
+      "type": "object",
+      "properties": {
+        "recommended_path": { "type": "string", "enum": ["buy_new", "buy_refurb_or_used", "rent", "subscribe", "build_or_diy", "repair_or_defer"] },
+        "rationale": { "type": "string" }
+      }
+    },
+    "near_tie_flag": { "type": "boolean" },
+    "negotiation_brief": {
+      "type": "object",
+      "properties": {
+        "opening_anchor": { "type": ["number", "null"] },
+        "target_outcome": { "type": ["number", "null"] },
+        "walk_away_batna": { "type": "string" },
+        "levers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "contract_red_flags": { "type": "array", "items": { "type": "string" } },
     "shortlisted": {
       "type": "array",
       "items": {

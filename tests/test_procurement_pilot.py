@@ -23,6 +23,7 @@ def _load_module(name: str, rel_path: str):
 
 validator = _load_module("validate_skill", "scripts/validate_skill.py")
 tco_calc = _load_module("tco_calc", "scripts/tco_calc.py")
+vendor_audit = _load_module("vendor_audit", "scripts/vendor_audit.py")
 
 
 class TestValidateSkill(unittest.TestCase):
@@ -128,6 +129,87 @@ class TestTcoCalc(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(tco_calc.main(["--input", str(p), "--json"]), 0)
+
+    def test_risk_adjusted_and_near_tie_flag(self) -> None:
+        payload = {
+            "currency": "IDR",
+            "weights": {"spec": 50, "tco": 50},
+            "candidates": [
+                {
+                    "name": "High Risk",
+                    "unit_price": 1000,
+                    "supply_risk_score": 5.0,
+                    "scores": {"spec": 90, "tco": 90},
+                },
+                {
+                    "name": "Low Risk A",
+                    "unit_price": 1200,
+                    "supply_risk_score": 1.0,
+                    "scores": {"spec": 80, "tco": 80},
+                },
+                {
+                    "name": "Low Risk B",
+                    "unit_price": 1250,
+                    "supply_risk_score": 1.0,
+                    "scores": {"spec": 78, "tco": 78},
+                },
+            ],
+        }
+        res = tco_calc.evaluate_candidates(payload)
+        self.assertEqual(res["ranked"][0]["name"], "Low Risk A")
+        self.assertEqual(res["ranked"][0]["risk_adjusted_score"], 72.0)
+        self.assertEqual(res["ranked"][2]["name"], "High Risk")
+        self.assertEqual(res["ranked"][2]["risk_adjusted_score"], 45.0)
+        self.assertTrue(res["near_tie_flag"])
+        self.assertEqual(res["top_margin"], 1.8)
+
+
+class TestVendorAudit(unittest.TestCase):
+    def test_duplicate_cover_bid_and_free_email(self) -> None:
+        vendors = [
+            {
+                "name": "PT Alpha Mandiri",
+                "phone": "+62 812-3456-7890",
+                "email": "sales@alpha-example.co.id",
+                "npwp": "01.234.567.8-901.000",
+                "iban": "DE89370400440532013000",
+            },
+            {
+                "name": "CV Beta Sejahtera",
+                "phone": "6281234567890",
+                "email": "bid@gmail.com",
+                "npwp": "12345",
+                "iban": "DE89370400440532013001",
+            },
+        ]
+        res = vendor_audit.audit_vendors(vendors, mode="B2B", watchlist=["PT Alfa Mandiri"], fuzzy_threshold=2)
+        self.assertTrue(res["has_red_flags"])
+        checks = {f["check"] for f in res["flags"]}
+        self.assertIn("duplicate_phone", checks)
+        self.assertIn("free_email_b2b", checks)
+        self.assertIn("npwp_format", checks)
+        self.assertIn("iban_checksum", checks)
+        self.assertIn("watchlist_match", checks)
+
+    def test_clean_vendors_pass(self) -> None:
+        vendors = [
+            {
+                "name": "PT Satu Nusantara",
+                "phone": "0215551111",
+                "email": "procurement@satunusantara.co.id",
+                "npwp": "0123456789012345",
+                "iban": "GB29NWBK60161331926819",
+            },
+            {
+                "name": "PT Dua Teknologi",
+                "phone": "0215552222",
+                "email": "sales@duateknologi.co.id",
+                "npwp": "0987654321098765",
+            },
+        ]
+        res = vendor_audit.audit_vendors(vendors, mode="B2B")
+        self.assertFalse(res["has_red_flags"])
+        self.assertEqual(res["flags"], [])
 
 
 if __name__ == "__main__":

@@ -18,7 +18,9 @@ Built by synthesizing the strongest, empirically tested patterns from permissive
 | **Keyless public vendor vetting** | `Maxbase91/procurement-skills` (MIT) | Checks free public registries/sanctions (OFAC/EU/UK/UN/VIES + Indonesia AHU/OSS/NPWP/PKP/official-dealer signals). |
 | **Untrusted-input hygiene** | `Maxbase91/procurement-skills` (MIT) | Treats vendor PDFs, emails, and listings as untrusted data to block prompt injection. |
 | **Structured schema, evals & validator** | `procurement-office/procurement-skills` (Apache-2.0) | Ships `output.schema.json`, 4-type `eval_cases.json`, governance sections, and deterministic `validate_skill.py`. |
-| **Deterministic TCO & scoring CLI** | Original (Python stdlib) | Eliminates LLM arithmetic errors with `scripts/tco_calc.py --json`. |
+| **Option-space & criteria cache** | `emircbngl/claude-procurement-skill` (MIT) | Tests `buy / refurb / rent / subscribe / build / repair` before buying new; caches stable criteria (never prices). |
+| **Negotiation playbook & BAFO** | `emircbngl` + `procurement-office` + `Maxbase91` | 8 negotiation levers, BATNA, channel negotiability, cooling-off pause, and pre-signature contract red-flags. |
+| **Deterministic TCO & vendor audit CLIs** | Original + `Maxbase91` patterns (Python stdlib) | `scripts/tco_calc.py` (risk-adjusted scoring + `<5%` near-tie flag) and `scripts/vendor_audit.py` (duplicate/cover-bid, free-email, NPWP/IBAN Mod-97, offline fuzzy watchlist). |
 
 ---
 
@@ -45,18 +47,21 @@ skills/procurement-pilot/
 ├── SKILL.md                         # Lean orchestration entrypoint (progressive disclosure)
 ├── references/
 │   ├── kraljic-and-modes.md         # B2C / Freelance / B2B modes + Kraljic depth + hard gates
+│   ├── option-space-and-cache.md    # Buy/refurb/rent/subscribe/build/repair + criteria-only cache
 │   ├── spec-and-conformance.md      # Vendor-neutral spec + Pass/Fail/Partial/Unknown matrix
 │   ├── price-discovery-and-sku.md   # 8-tier fair price + 3-quote rule + anti-"starting-from" audit
 │   ├── tco-and-risk.md              # Landed-cost TCO + dual-axis risk + adversarial verify + pre-mortem
 │   ├── vendor-vetting.md            # Free keyless vendor verification (Global + Indonesia)
 │   ├── regional-profiles.md         # Indonesia (IDR) & Global sourcing channels/tax notes
+│   ├── negotiation-and-redflags.md  # 8 levers, BAFO, BATNA, cooling-off pause & contract red-flags
 │   └── untrusted-input-and-rfq.md   # Prompt-injection hygiene + RFQ / outreach templates
 └── assets/
     ├── output.schema.json           # Machine-readable decision memo contract
     └── sample-output.json           # Example output grounded in a real Dec 2026 Indonesia test
 scripts/
 ├── validate_skill.py                # Deterministic structural, link & keyless validator (--json)
-└── tco_calc.py                      # Deterministic landed-cost TCO & weighted scoring CLI (--json)
+├── tco_calc.py                      # Deterministic TCO, risk-adjusted scoring & near-tie CLI (--json)
+└── vendor_audit.py                  # Offline duplicate-bid, NPWP/IBAN & fuzzy watchlist auditor (--json)
 evals/eval_cases.json                # 4 mandatory eval types
 tests/test_procurement_pilot.py      # Hermetic stdlib unit tests
 ```
@@ -76,7 +81,12 @@ python3 scripts/validate_skill.py --skill-dir skills/procurement-pilot --json
 python3 scripts/tco_calc.py --input path/to/candidates.json --json
 ```
 
-### 3. Run unit tests
+### 3. Audit vendor submissions offline (zero API keys)
+```bash
+python3 scripts/vendor_audit.py --input path/to/vendors.json --mode B2B --json
+```
+
+### 4. Run unit tests
 ```bash
 python3 -m unittest discover -s tests -v
 ```

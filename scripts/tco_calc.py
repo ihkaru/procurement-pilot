@@ -21,10 +21,16 @@ Input JSON shape:
       "recurring_costs": 0,
       "risk_or_exit_cost": 0,
       "rebates_and_resale": 0,
-      "scores": {"conformance": 90, "tco": 85, "warranty": 80, "trust": 85}
+      "scores": {"conformance": 90, "tco": 85, "warranty": 80, "trust": 85},
+      "supply_risk_score": 0
     }
   ]
 }
+
+Optional field per candidate:
+  "supply_risk_score": float in [0, 10] — applies bottleneck risk adjustment:
+      risk_adjusted_score = weighted_score * (1 - supply_risk_score / 10)
+  Output includes "near_tie_flag": true when the gap between rank #1 and #2 is < 5% (5 points).
 
 Exit codes:
   0 = success
@@ -102,17 +108,30 @@ def evaluate_candidates(payload: dict) -> dict:
                 raise ValueError(f"Score '{criterion}' for '{name}' must be in [0, 100] (got {s})")
             weighted_score += s * (float(w) / 100.0)
 
+        risk_score = float(c.get("supply_risk_score", 0.0))
+        if risk_score < 0.0 or risk_score > 10.0:
+            raise ValueError(f"supply_risk_score for '{name}' must be in [0, 10] (got {risk_score})")
+        risk_adjusted = round(weighted_score * (1.0 - risk_score / 10.0), 2)
+
         ranked.append(
             {
                 "name": name,
                 "landed_tco": tco,
                 "per_unit_landed": per_unit_landed,
                 "weighted_score": round(weighted_score, 2),
+                "supply_risk_score": risk_score,
+                "risk_adjusted_score": risk_adjusted,
                 "unverified_fields": c.get("unverified_fields", []),
             }
         )
 
-    ranked.sort(key=lambda item: (-item["weighted_score"], item["landed_tco"]))
+    ranked.sort(key=lambda item: (-item["risk_adjusted_score"], -item["weighted_score"], item["landed_tco"]))
+    near_tie_flag = False
+    top_margin = None
+    if len(ranked) >= 2:
+        top_margin = round(ranked[0]["risk_adjusted_score"] - ranked[1]["risk_adjusted_score"], 2)
+        near_tie_flag = top_margin < 5.0
+
     tcos = sorted(item["landed_tco"] for item in ranked)
     fair_band = None
     if tcos:
@@ -128,6 +147,8 @@ def evaluate_candidates(payload: dict) -> dict:
         "currency": payload.get("currency", "IDR"),
         "budget_cap": budget_cap,
         "fair_price_band": fair_band,
+        "near_tie_flag": near_tie_flag,
+        "top_margin": top_margin,
         "ranked": ranked,
         "eliminated": eliminated,
     }

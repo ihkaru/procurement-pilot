@@ -8,7 +8,8 @@
 - `skills/procurement-pilot/references/` — Focused, single-responsibility methodology modules (Kraljic/modes, conformance matrix, 8-tier pricing + SKU audit, TCO + risk, keyless vendor vetting, regional profiles, untrusted-input hygiene + RFQ templates).
 - `skills/procurement-pilot/assets/` — Machine-readable decision memo JSON schema and verified sample output.
 - `scripts/validate_skill.py` — Zero-dependency structural, link, keyless-compliance, and eval linter (`--json`, deterministic exit codes).
-- `scripts/tco_calc.py` — Zero-dependency deterministic landed-cost TCO & weighted supplier scoring CLI (`--json`, deterministic exit codes).
+- `scripts/tco_calc.py` — Zero-dependency deterministic landed-cost TCO, bottleneck risk-adjusted scoring, near-tie detection, and weighted supplier scoring CLI (`--json`, deterministic exit codes).
+- `scripts/vendor_audit.py` — Zero-dependency offline vendor sanity auditor (duplicate/cover-bidding, free-email smell, NPWP/IBAN Mod-97 format checks, optional fuzzy watchlist matching).
 - `evals/eval_cases.json` — Four mandatory evaluation scenarios (happy path, underspecified, SKU/price trap, over-budget).
 - `tests/test_procurement_pilot.py` — Hermetic, parallel-safe stdlib unit test suite (no network calls, no API keys).
 

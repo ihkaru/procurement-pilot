@@ -18,6 +18,25 @@
     "target": 12000000,
     "walk_away": 15000000
   },
+  "option_space": {
+    "recommended_path": "buy_new",
+    "rationale": "Daily multi-year work laptop use exceeds rent break-even and benefits from official warranty/ADP."
+  },
+  "near_tie_flag": true,
+  "negotiation_brief": {
+    "opening_anchor": 10000000,
+    "target_outcome": 12000000,
+    "walk_away_batna": "Walk away above IDR 15,000,000 landed; fallback to TECNO Megabook T14 AIR or verified refurb ThinkPad with warranty.",
+    "levers": [
+      "Price match documented official-store quote",
+      "Ask for free sleeve/mouse/shipping or extended ADP bundle",
+      "Request multi-unit SME pricing if ordering >= 2 units"
+    ]
+  },
+  "contract_red_flags": [
+    "Confirm Faktur Pajak / PPN status before B2B payment",
+    "Verify official Indonesia warranty vs distributor/gray-market warranty wording"
+  ],
   "shortlisted": [
     {
       "candidate": "Acer Swift Lite 14 (16GB/512GB, WUXGA IPS)",
